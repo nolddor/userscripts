@@ -2,7 +2,7 @@
 // @name         Loaded.com Order Backup
 // @icon         https://cdn.loaded.com/media/favicon/default/loaded_fav.png
 // @namespace    nolddor
-// @version      1.2
+// @version      1.3
 // @description  Backup order details to clipboard
 // @author       Jack Nolddor
 // @match        https://www.loaded.com/es_es/downloadable/download/link/id/*
@@ -43,11 +43,11 @@
     return {
       orderNum,
       product: item.querySelector('.order-history_image p')?.textContent.trim(),
-      date: details['Date Ordered'] || '',
-      payment: details['Payment'] || '',
-      platform: details['Platform'] || '',
-      region: details['Region'] || '',
-      qty: details['Qty'] || '',
+      date: details['Date Ordered'] || details['Fecha Del Pedido'] || '',
+      payment: details['Payment'] || details['Pago'] || '',
+      platform: details['Platform'] || details['Plataforma'] || '',
+      region: details['Region'] || details['Región'] || '',
+      qty: details['Qty'] || details['Cantidad'] || '',
       codes: codes.join('\n')
     }
   }
@@ -83,7 +83,7 @@
     document.readyState === 'loading' ? 'DOMContentLoaded' : 'load',
     () => {
       const orderNum = document.querySelector('[data-ui-id="page-title-wrapper"]')
-        ?.textContent.replace('Order # ', '')
+        ?.textContent.replace('Order # ', '').replace('Pedido Nº ', '')
         .trim()
       const items = document.querySelectorAll('[class*="order-history_item_"]')
 
