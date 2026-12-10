@@ -19,6 +19,6 @@
   "homepage": "https://github.com/nolddor/userscripts#readme",
   "devDependencies": {
     "eslint": "10.16.0",
-    "neostandard": "0.14.1"
+    "neostandard": "0.14.2"
   }
 }
