@@ -21,7 +21,7 @@
 
   const _ppp = JSON.parse(localStorage.getItem('_ppp'))
 
-  if(!_ppp || _ppp.capShown !== 'false') {
+  if (!_ppp || _ppp.capShown !== 'false') {
     localStorage.setItem('_ppp', JSON.stringify({ capShown: 'false' }))
     location.reload()
   }
