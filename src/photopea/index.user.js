@@ -4,7 +4,7 @@
 // @namespace     https://github.com/nolddor
 // @match         https://www.photopea.com/
 // @grant         none
-// @version       1.0.0
+// @version       1.1.0
 // @author        Jack Nolddor
 // @description   Dismiss welcome page shown at first time you visit Photopea.
 // @license       MIT
@@ -18,5 +18,11 @@
     console.warn('localStorage is not available.')
     return
   }
-  localStorage.setItem('_ppp', JSON.stringify({ capShown: 'false' }))
+
+  const _ppp = JSON.parse(localStorage.getItem('_ppp'))
+
+  if(!_ppp || _ppp.capShown !== 'false') {
+    localStorage.setItem('_ppp', JSON.stringify({ capShown: 'false' }))
+    location.reload()
+  }
 })()
